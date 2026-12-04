@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#07152f">
+
+<title>Kelas X-1 | One Class One Family</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+    background:#f5f8ff;
+
+    color:#172642;
+
+    overflow-x:hidden;
+
+    transition:
+    background .4s,
+    color .4s;
+}
+
+
+/* =====================================================
+   SCROLL BAR
+===================================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#07152f;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#16a8ff;
+    border-radius:20px;
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.loader{
+    position:fixed;
+
+    inset:0;
+
+    background:#07152f;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    z-index:99999;
+
+    transition:opacity .5s;
+}
+
+.loader-box{
+    text-align:center;
+    color:white;
+}
+
+.loader-logo{
+    font-size:45px;
+    font-weight:bold;
+}
+
+.loader-logo span{
+    color:#25b8ff;
+}
+
+.loading-circle{
+    width:45px;
+    height:45px;
+
+    border:4px solid rgba(255,255,255,.2);
+
+    border-top-color:#21b5ff;
+
+    border-radius:50%;
+
+    margin:20px auto;
+
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:70px;
+
+    padding:
+    0 6%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:
+    rgba(5,18,42,.88);
+
+    backdrop-filter:blur(15px);
+
+    -webkit-backdrop-filter:blur(15px);
+
+    z-index:5000;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    letter-spacing:.5px;
+}
+
+.logo span{
+    color:#27b7ff;
+}
+
+.nav-menu{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+    list-style:none;
+}
+
+.nav-menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    transition:.3s;
+
+    position:relative;
+}
+
+.nav-menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-8px;
+
+    left:0;
+
+    width:0;
+
+    height:2px;
+
+    background:#27b7ff;
+
+    transition:.3s;
+}
+
+.nav-menu a:hover{
+    color:#27b7ff;
+}
+
+.nav-menu a:hover::after{
+    width:100%;
+}
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.dark-btn{
+
+    border:none;
+
+    background:
+    rgba(255,255,255,.1);
+
+    color:white;
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+}
+
+.dark-btn:hover{
+    transform:rotate(20deg);
+    background:#168fff;
+}
+
+.menu-btn{
+
+    display:none;
+
+    color:white;
+
+    font-size:28px;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    color:white;
+
+    padding:
+    110px 20px 70px;
+
+    position:relative;
+
+    background-image:
+
+    linear-gradient(
+        rgba(4,18,43,.55),
+        rgba(8,52,110,.78)
+    ),
+
+    url("background.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-attachment:fixed;
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at 50% 50%,
+        transparent 0,
+        rgba(0,0,0,.2) 100%
+    );
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:900px;
+
+    animation:
+    heroIn 1s ease;
+}
+
+@keyframes heroIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.hero-label{
+
+    display:inline-block;
+
+    padding:
+    8px 17px;
+
+    border:
+    1px solid rgba(255,255,255,.3);
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,.1);
+
+    backdrop-filter:blur(10px);
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    margin-bottom:20px;
+}
+
+.hero h1{
+
+    font-size:
+    clamp(55px,10vw,100px);
+
+    line-height:1;
+
+    margin-bottom:15px;
+
+    letter-spacing:3px;
+
+    text-shadow:
+    0 10px 30px rgba(0,0,0,.3);
+}
+
+.hero h1 span{
+    color:#27bcff;
+}
+
+.hero h2{
+
+    font-size:
+    clamp(22px,4vw,32px);
+
+    color:#37c0ff;
+
+    margin-bottom:20px;
+}
+
+.hero-description{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#f2f6ff;
+
+    max-width:700px;
+
+    margin:auto;
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:32px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:
+    15px 28px;
+
+    border-radius:40px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+    cursor:pointer;
+}
+
+.btn-primary{
+
+    background:
+    linear-gradient(
+        135deg,
+        #159dff,
+        #36c5ff
+    );
+
+    color:white;
+
+    box-shadow:
+    0 10px 30px rgba(0,157,255,.3);
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+}
+
+.btn-outline{
+
+    color:white;
+
+    border:
+    1px solid rgba(255,255,255,.5);
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+}
+
+.btn-outline:hover{
+    background:white;
+    color:#07152f;
+}
+
+
+/* =====================================================
+   SCROLL DOWN
+===================================================== */
+
+.scroll-down{
+
+    position:absolute;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:white;
+
+    font-size:13px;
+
+    opacity:.8;
+}
+
+.scroll-arrow{
+
+    display:block;
+
+    font-size:22px;
+
+    margin-top:5px;
+
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(8px);
+    }
+
+}
+
+
+/* =====================================================
+   GENERAL SECTION
+===================================================== */
+
+section{
+    padding:
+    100px 7%;
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:55px;
+}
+
+.section-title h2{
+
+    font-size:
+    clamp(28px,5vw,40px);
+
+    margin-bottom:10px;
+}
+
+.section-title p{
+
+    color:#71809b;
+
+    line-height:1.6;
+}
+
+.line{
+
+    width:65px;
+
+    height:4px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #168fff,
+        #38c3ff
+    );
+
+    border-radius:10px;
+
+    margin:
+    15px auto;
+}
+
+
+/* =====================================================
+   TENTANG
+===================================================== */
+
+.about{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:55px;
+
+    align-items:center;
+}
+
+.about-image{
+
+    position:relative;
+}
+
+.about-image img{
+
+    width:100%;
+
+    height:400px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 25px 60px
+    rgba(0,0,0,.15);
+}
+
+.about-image::after{
+
+    content:"X-1";
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:20px;
+
+    padding:
+    10px 20px;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:
+    rgba(5,20,45,.75);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:30px;
+}
+
+.about-text h2{
+
+    font-size:36px;
+
+    margin-bottom:20px;
+}
+
+.about-text p{
+
+    color:#5f6f89;
+
+    line-height:1.9;
+
+    margin-bottom:12px;
+}
+
+.about-cards{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:15px;
+
+    margin-top:25px;
+}
+
+.info-card{
+
+    padding:22px;
+
+    background:white;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 10px 30px
+    rgba(0,0,0,.07);
+
+    border:
+    1px solid #eaf0fa;
+}
+
+.info-card .icon{
+
+    font-size:25px;
+
+    margin-bottom:10px;
+}
+
+.info-card h3{
+
+    color:#168fff;
+
+    margin-bottom:8px;
+}
+
+.info-card p{
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    margin:0;
+}
+
+
+/* =====================================================
+   STATISTIK
+===================================================== */
+
+.stats{
+
+    background:
+    linear-gradient(
+        135deg,
+        #07152f,
+        #0c2e64
+    );
+
+    color:white;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+
+    padding:
+    60px 7%;
+}
+
+.stat{
+
+    text-align:center;
+
+    padding:15px;
+}
+
+.stat-icon{
+
+    font-size:30px;
+
+    margin-bottom:10px;
+}
+
+.stat-number{
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    color:#31bdff;
+}
+
+.stat-label{
+
+    color:#b9c7dc;
+
+    margin-top:5px;
+
+    font-size:14px;
+}
+
+
+/* =====================================================
+   ORGANISASI
+===================================================== */
+
+.organization{
+
+    background:#eef5ff;
+}
+
+.org-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(190px,1fr));
+
+    gap:22px;
+
+    max-width:1100px;
+
+    margin:auto;
+}
+
+.org-card{
+
+    background:white;
+
+    padding:
+    28px 18px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    box-shadow:
+    0 12px 30px
+    rgba(20,60,120,.08);
+
+    border:
+    1px solid #e5edf8;
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.org-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #168fff,
+        #3ac5ff
+    );
+}
+
+.org-card:hover{
+
+    transform:
+    translateY(-10px);
+
+    box-shadow:
+    0 20px 40px
+    rgba(20,60,120,.15);
+}
+
+.org-photo{
+
+    width:130px;
+    height:130px;
+
+    padding:4px;
+
+    margin:
+    0 auto 18px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #168fff,
+        #3ac5ff
+    );
+}
+
+.org-photo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:
+    4px solid white;
+
+    display:block;
+}
+
+.org-card h3{
+
+    font-size:17px;
+
+    margin-bottom:7px;
+}
+
+.org-card p{
+
+    color:#71809b;
+
+    font-size:14px;
+}
+
+
+/* =====================================================
+   ANGGOTA
+===================================================== */
+
+.members{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(170px,1fr));
+
+    gap:35px 20px;
+}
+
+.member{
+
+    text-align:center;
+
+    transition:.3s;
+}
+
+.member:hover{
+    transform:translateY(-7px);
+}
+
+.member-photo{
+
+    width:130px;
+    height:130px;
+
+    padding:4px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #168fff,
+        #3ac5ff
+    );
+}
+
+.member-photo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:
+    4px solid white;
+}
+
+.member h3{
+
+    margin-top:14px;
+
+    font-size:16px;
+}
+
+.member p{
+
+    color:#71809b;
+
+    font-size:13px;
+
+    margin-top:5px;
+}
+
+
+/* =====================================================
+   GALLERY
+===================================================== */
+
+.gallery-section{
+
+    background:#eef5ff;
+}
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(12,1fr);
+
+    gap:15px;
+}
+
+.gallery-item{
+
+    height:240px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    position:relative;
+
+    background:#ddd;
+}
+
+.gallery-item:nth-child(1){
+    grid-column:span 6;
+}
+
+.gallery-item:nth-child(2),
+.gallery-item:nth-child(3){
+    grid-column:span 3;
+}
+
+.gallery-item:nth-child(4),
+.gallery-item:nth-child(5){
+    grid-column:span 4;
+}
+
+.gallery-item img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.gallery-item::after{
+
+    content:"🔍 Lihat Foto";
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+    rgba(5,20,45,.5);
+
+    color:white;
+
+    font-weight:bold;
+
+    opacity:0;
+
+    transition:.3s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.1);
+}
+
+.gallery-item:hover::after{
+    opacity:1;
+}
+
+
+/* =====================================================
+   QUOTE
+===================================================== */
+
+.quote-section{
+
+    background:
+    linear-gradient(
+        135deg,
+        #07152f,
+        #12447f
+    );
+
+    color:white;
+
+    text-align:center;
+
+    padding:
+    90px 20px;
+}
+
+.quote{
+
+    max-width:850px;
+
+    margin:auto;
+
+    font-size:
+    clamp(23px,4vw,36px);
+
+    line-height:1.5;
+
+    font-weight:bold;
+}
+
+.quote span{
+    color:#35c1ff;
+}
+
+.quote-author{
+
+    margin-top:20px;
+
+    color:#aebed6;
+
+    font-size:14px;
+}
+
+
+/* =====================================================
+   MEDIA SOSIAL
+===================================================== */
+
+.social-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+
+    max-width:1050px;
+
+    margin:auto;
+}
+
+.social-card{
+
+    padding:25px;
+
+    background:white;
+
+    border-radius:20px;
+
+    text-decoration:none;
+
+    color:#172642;
+
+    box-shadow:
+    0 10px 30px
+    rgba(0,0,0,.07);
+
+    transition:.3s;
+
+    border:
+    1px solid #e8eef8;
+}
+
+.social-card:hover{
+
+    transform:
+    translateY(-8px);
+
+    box-shadow:
+    0 18px 35px
+    rgba(0,0,0,.12);
+}
+
+.social-icon{
+
+    width:55px;
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:15px;
+
+    font-size:27px;
+
+    background:#eef5ff;
+
+    margin-bottom:15px;
+}
+
+.social-card h3{
+    margin-bottom:5px;
+}
+
+.social-card p{
+
+    color:#71809b;
+
+    font-size:13px;
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact{
+
+    background:#07152f;
+
+    color:white;
+
+    text-align:center;
+}
+
+.contact .section-title p{
+    color:#b4c2d8;
+}
+
+.contact-list{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+}
+
+.contact-item{
+
+    padding:
+    15px 20px;
+
+    background:
+    rgba(255,255,255,.07);
+
+    border:
+    1px solid
+    rgba(255,255,255,.1);
+
+    border-radius:15px;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+
+    background:#030c1d;
+
+    color:#91a1bc;
+
+    text-align:center;
+
+    padding:28px 15px;
+
+    font-size:14px;
+}
+
+footer strong{
+    color:#2dbdff;
+}
+
+
+/* =====================================================
+   BACK TO TOP
+===================================================== */
+
+.top-btn{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    width:48px;
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#168fff;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:3000;
+
+    box-shadow:
+    0 8px 25px
+    rgba(0,130,255,.3);
+}
+
+.top-btn.show{
+
+    opacity:1;
+
+    visibility:visible;
+}
+
+
+/* =====================================================
+   LIGHTBOX
+===================================================== */
+
+.lightbox{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.9);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:10000;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+}
+
+.lightbox.active{
+
+    opacity:1;
+
+    visibility:visible;
+}
+
+.lightbox img{
+
+    max-width:95%;
+
+    max-height:85vh;
+
+    object-fit:contain;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 20px 70px
+    rgba(0,0,0,.5);
+}
+
+.close-lightbox{
+
+    position:absolute;
+
+    top:20px;
+
+    right:25px;
+
+    color:white;
+
+    font-size:38px;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+body.dark{
+
+    background:#081326;
+
+    color:#edf4ff;
+}
+
+body.dark .about-text p{
+    color:#bdc8da;
+}
+
+body.dark .section-title p{
+    color:#aab8cd;
+}
+
+body.dark .info-card,
+body.dark .org-card,
+body.dark .social-card{
+
+    background:#111f36;
+
+    color:white;
+
+    border-color:#223452;
+}
+
+body.dark .info-card p,
+body.dark .org-card p,
+body.dark .social-card p,
+body.dark .member p{
+
+    color:#aab8cd;
+}
+
+body.dark .organization,
+body.dark .gallery-section{
+
+    background:#0d1b31;
+}
+
+
+/* =====================================================
+   REVEAL ANIMATION
+===================================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.reveal.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:900px){
+
+    .nav-menu{
+
+        position:absolute;
+
+        top:70px;
+
+        right:-100%;
+
+        width:250px;
+
+        background:
+        rgba(5,18,42,.98);
+
+        padding:25px;
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:22px;
+
+        transition:.3s;
+
+        box-shadow:
+        0 20px 40px
+        rgba(0,0,0,.25);
+    }
+
+    .nav-menu.active{
+        right:0;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .about{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .about-image img{
+        height:320px;
+    }
+
+    .stats{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+    .social-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+    .gallery-item:nth-child(n){
+
+        grid-column:span 6;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    section{
+        padding:
+        75px 5%;
+    }
+
+    .hero{
+
+        background-attachment:
+        scroll;
+
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    .hero h2{
+        font-size:22px;
+    }
+
+    .hero-description{
+        font-size:15px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .btn{
+        width:220px;
+    }
+
+    .about-cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .about-image img{
+        height:250px;
+    }
+
+    .stats{
+
+        grid-template-columns:
+        1fr 1fr;
+
+        padding:
+        45px 5%;
+
+    }
+
+    .stat-number{
+        font-size:30px;
+    }
+
+    .social-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .gallery-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .gallery-item:nth-child(n){
+
+        grid-column:span 1;
+
+        height:220px;
+
+    }
+
+    .member-photo{
+
+        width:105px;
+        height:105px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOADING
+===================================================== -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-box">
+
+        <div class="loader-logo">
+            X-<span>1 SMANDA</span>
+        </div>
+
+        <div class="loading-circle"></div>
+
+        <p>
+            Memuat Kelas X-1...
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        KELAS <span>X-1 SMANDA</span>
+    </div>
+
+
+    <ul class="nav-menu" id="navMenu">
+
+        <li>
+            <a href="#home">
+                Beranda
+            </a>
+        </li>
+
+        <li>
+            <a href="#tentang">
+                Tentang
+            </a>
+        </li>
+
+        <li>
+            <a href="#organisasi">
+                Organisasi
+            </a>
+        </li>
+
+        <li>
+            <a href="#anggota">
+                Anggota
+            </a>
+        </li>
+
+        <li>
+            <a href="#gallery">
+                Gallery
+            </a>
+        </li>
+
+        <li>
+            <a href="#media">
+                Media
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-right">
+
+        <button
+        class="dark-btn"
+        onclick="toggleDark()"
+        id="darkButton">
+
+            🌙
+
+        </button>
+
+        <div
+        class="menu-btn"
+        onclick="toggleMenu()">
+
+            ☰
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+
+            ✦ WEBSITE RESMI KELAS ✦
+
+        </div>
+
+
+        <h1>
+
+            X-<span>1</span>
+
+        </h1>
+
+
+        <h2>
+
+            One Class, One Family
+
+        </h2>
+
+
+        <p class="hero-description">
+
+            Selamat datang di website resmi
+            Kelas X-1.
+            Tempat kami berbagi cerita,
+            informasi, kegiatan,
+            dan kenangan bersama.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+            href="#tentang"
+            class="btn btn-primary">
+
+                🚀 Jelajahi Kelas
+
+            </a>
+
+
+            <a
+            href="#gallery"
+            class="btn btn-outline">
+
+                🖼️ Lihat Gallery
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="scroll-down">
+
+        Scroll untuk melihat
+
+        <span class="scroll-arrow">
+            ↓
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TENTANG
+===================================================== -->
+
+<section id="tentang">
+
+    <div class="section-title reveal">
+
+        <h2>
+            Tentang Kelas X-1
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Satu kelas, satu keluarga,
+            satu cerita.
+        </p>
+
+    </div>
+
+
+    <div class="about reveal">
+
+
+        <div class="about-image">
+
+            <img
+            src="bersama1.jpg"
+            alt="Foto Kelas X-1">
+
+        </div>
+
+
+        <div class="about-text">
+
+            <h2>
+                X-1 Zenith
+            </h2>
+
+
+            <p>
+
+                Kami adalah keluarga besar X-1
+                yang belajar, tumbuh,
+                dan berjuang bersama.
+
+            </p>
+
+
+            <p>
+
+                Setiap orang memiliki karakter,
+                bakat, dan impian yang berbeda.
+                Namun perbedaan tersebut
+                membuat kelas kami menjadi
+                lebih berwarna.
+
+            </p>
+
+
+            <div class="about-cards">
+
+
+                <div class="info-card">
+
+                    <div class="icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Visi
+                    </h3>
+
+                    <p>
+
+                        Menjadi kelas yang kompak,
+                        disiplin, berprestasi,
+                        dan saling mendukung.
+
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="icon">
+                        🚀
+                    </div>
+
+                    <h3>
+                        Misi
+                    </h3>
+
+                    <p>
+
+                        Belajar bersama,
+                        menjaga kekompakan,
+                        dan menciptakan
+                        kenangan terbaik.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATISTIK
+===================================================== -->
+
+<div class="stats">
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            👨‍🎓
+        </div>
+
+        <div
+        class="stat-number"
+        data-target="30">
+
+            0
+
+        </div>
+
+        <div class="stat-label">
+            Anggota
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            📚
+        </div>
+
+        <div
+        class="stat-number"
+        data-target="15">
+
+            0
+
+        </div>
+
+        <div class="stat-label">
+            Mata Pelajaran
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            🏆
+        </div>
+
+        <div
+        class="stat-number"
+        data-target="12">
+
+            0
+
+        </div>
+
+        <div class="stat-label">
+            Prestasi
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            ❤️
+        </div>
+
+        <div
+        class="stat-number"
+        data-target="100">
+
+            0
+
+        </div>
+
+        <div class="stat-label">
+            Kekompakan %
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ORGANISASI
+===================================================== -->
+
+<section
+class="organization"
+id="organisasi">
+
+
+    <div class="section-title reveal">
+
+        <h2>
+            Struktur Organisasi
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Pengurus Kelas X-1
+        </p>
+
+    </div>
+
+
+    <div class="org-grid reveal">
+
+
+        <!-- WALI -->
+
+        <div class="org-card">
+
+            <div class="org-photo">
+
+                <img
+                src="foto/wali.jpg"
+                alt="Wali Kelas">
+
+            </div>
+
+            <h3>
+                Wali Kelas
+            </h3>
+
+            <p>
+                nama wali kelas
+            </p>
+
+        </div>
+
+
+        <!-- KETUA -->
+
+        <div class="org-card">
+
+            <div class="org-photo">
+
+                <img
+                src="foto/ketua.jpg"
+                alt="Ketua Kelas">
+
+            </div>
+
+            <h3>
+                Ketua Kelas
+            </h3>
+
+            <p>
+                Nama Ketua
+            </p>
+
+        </div>
+
+
+        <!-- WAKIL -->
+
+        <div class="org-card">
+
+            <div class="org-photo">
+
+                <img
+                src="foto/wakil.jpg"
+                alt="Wakil Ketua">
+
+            </div>
+
+            <h3>
+                Wakil Ketua
+            </h3>
+
+            <p>
+                Nama Wakil
+            </p>
+
+        </div>
+
+
+        <!-- SEKRETARIS -->
+
+        <div class="org-card">
+
+            <div class="org-photo">
+
+                <img
+                src="foto/sekretaris.jpg"
+                alt="Sekretaris">
+
+            </div>
+
+            <h3>
+                Sekretaris
+            </h3>
+
+            <p>
+                Nama Sekretaris
+            </p>
+
+        </div>
+
+
+        <!-- BENDAHARA -->
+
+        <div class="org-card">
+
+            <div class="org-photo">
+
+                <img
+                src="foto/bendahara.jpg"
+                alt="Bendahara">
+
+            </div>
+
+            <h3>
+                Bendahara
+            </h3>
+
+            <p>
+                Nama Bendahara
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ANGGOTA
+===================================================== -->
+
+<section id="anggota">
+
+
+    <div class="section-title reveal">
+
+        <h2>
+            Anggota Kelas
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Keluarga besar X-1
+        </p>
+
+    </div>
+
+
+    <div class="members reveal">
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa1.jpg"
+                alt="Siswa 1">
+
+            </div>
+
+            <h3>
+                Nama Siswa 1
+            </h3>
+
+            <p>
+                APDAN FAUZI
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa2.jpg"
+                alt="Siswa 2">
+
+            </div>
+
+            <h3>
+                Nama Siswa 2
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa3.jpg"
+                alt="Siswa 3">
+
+            </div>
+
+            <h3>
+                Nama Siswa 3
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa4.jpg"
+                alt="Siswa 4">
+
+            </div>
+
+            <h3>
+                Nama Siswa 4
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa5.jpg"
+                alt="Siswa 5">
+
+            </div>
+
+            <h3>
+                Nama Siswa 5
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa6.jpg"
+                alt="Siswa 6">
+
+            </div>
+
+            <h3>
+                Nama Siswa 6
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa7.jpg"
+                alt="Siswa 7">
+
+            </div>
+
+            <h3>
+                Nama Siswa 7
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+
+
+        <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa8.jpg"
+                alt="Siswa 8">
+
+            </div>
+
+            <h3>
+                Nama Siswa 8
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+        </div>
+        
+        
+             <div class="member">
+
+            <div class="member-photo">
+
+                <img
+                src="foto/siswa4.jpg"
+                alt="Siswa 4">
+
+            </div>
+
+            <h3>
+                Nama Siswa 9
+            </h3>
+
+            <p>
+                Anggota
+            </p>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+
+<section
+class="gallery-section"
+id="gallery">
+
+
+    <div class="section-title reveal">
+
+        <h2>
+            Gallery Kenangan
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Kumpulan momen terbaik X-1
+        </p>
+
+    </div>
+
+
+    <div class="gallery-grid reveal">
+
+
+        <div class="gallery-item"
+        onclick="openGallery(this)">
+
+            <img
+            src="bersama1.jpg"
+            alt="Gallery 1">
+
+        </div>
+
+
+        <div class="gallery-item"
+        onclick="openGallery(this)">
+
+            <img
+            src="bersama2.jpg"
+            alt="Gallery 2">
+
+        </div>
+
+
+        <div class="gallery-item"
+        onclick="openGallery(this)">
+
+            <img
+            src="bersama3.jpg"
+            alt="Gallery 3">
+
+        </div>
+
+
+        <div class="gallery-item"
+        onclick="openGallery(this)">
+
+            <img
+            src="bersama4.jpg"
+            alt="Gallery 4">
+
+        </div>
+
+
+        <div class="gallery-item"
+        onclick="openGallery(this)">
+
+            <img
+            src="foto/gallery5.jpg"
+            alt="Gallery 5">
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     QUOTE
+===================================================== -->
+
+<section class="quote-section">
+
+
+    <div class="quote">
+
+        "Bukan tentang siapa yang paling
+        hebat, tetapi tentang bagaimana
+        kita <span>tumbuh dan berjuang
+        bersama.</span>"
+
+    </div>
+
+
+    <div class="quote-author">
+
+        — Keluarga Besar X-1 ❤️
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MEDIA SOSIAL
+===================================================== -->
+
+<section id="media">
+
+
+    <div class="section-title reveal">
+
+        <h2>
+            Media Sosial
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Ikuti perjalanan X-1
+        </p>
+
+    </div>
+
+
+    <div class="social-grid reveal">
+
+
+        <!-- INSTAGRAM -->
+
+        <a
+        href="https://instagram.com/username_x1"
+        target="_blank"
+        class="social-card">
+
+            <div class="social-icon">
+                📷
+            </div>
+
+            <h3>
+                Instagram
+            </h3>
+
+            <p>
+                @username_x1
+            </p>
+
+        </a>
+
+
+        <!-- TIKTOK -->
+
+        <a
+        href="https://www.tiktok.com/@username_x1"
+        target="_blank"
+        class="social-card">
+
+            <div class="social-icon">
+                🎵
+            </div>
+
+            <h3>
+                TikTok
+            </h3>
+
+            <p>
+                @username_x1
+            </p>
+
+        </a>
+
+
+        <!-- WHATSAPP -->
+
+        <a
+        href="https://wa.me/6281234567890"
+        target="_blank"
+        class="social-card">
+
+            <div class="social-icon">
+                💬
+            </div>
+
+            <h3>
+                WhatsApp
+            </h3>
+
+            <p>
+                Chat Kelas X-1
+            </p>
+
+        </a>
+
+
+        <!-- YOUTUBE -->
+
+        <a
+        href="https://youtube.com/@username_x1"
+        target="_blank"
+        class="social-card">
+
+            <div class="social-icon">
+                ▶️
+            </div>
+
+            <h3>
+                YouTube
+            </h3>
+
+            <p>
+                Kelas X-1 Official
+            </p>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KONTAK
+===================================================== -->
+
+<section class="contact">
+
+
+    <div class="section-title">
+
+        <h2>
+            Hubungi Kelas X-1
+        </h2>
+
+        <div class="line"></div>
+
+        <p>
+            Mari tetap terhubung dengan keluarga X-1.
+        </p>
+
+    </div>
+
+
+    <div class="contact-list">
+
+
+        <div class="contact-item">
+
+            🏫 Nama Sekolah
+
+        </div>
+
+
+        <div class="contact-item">
+
+            📱 08xxxxxxxxxx
+
+        </div>
+
+
+        <div class="contact-item">
+
+            📧 kelasx1@email.com
+
+        </div>
+
+
+    </div>
+
+
+    <a
+    href="https://wa.me/6281234567890"
+    target="_blank"
+    class="btn btn-primary">
+
+        💬 Chat WhatsApp
+
+    </a>
+
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <p>
+
+        © 2026
+        <strong>KELAS X-1</strong>
+
+        — One Class, One Family ❤️
+
+    </p>
+
+</footer>
+
+
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
+<button
+class="top-btn"
+id="topButton"
+onclick="goTop()">
+
+    ↑
+
+</button>
+
+
+<!-- =====================================================
+     LIGHTBOX
+===================================================== -->
+
+<div
+class="lightbox"
+id="lightbox"
+onclick="closeGallery()">
+
+    <div
+    class="close-lightbox">
+
+        ×
+
+    </div>
+
+
+    <img
+    id="lightboxImage"
+    src=""
+    alt="Gallery">
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+window.addEventListener("load",function(){
+
+    const loader =
+    document.getElementById("loader");
+
+    setTimeout(function(){
+
+        loader.style.opacity="0";
+
+        setTimeout(function(){
+
+            loader.style.display="none";
+
+        },500);
+
+    },700);
+
+});
+
+
+/* =====================================================
+   MENU HP
+===================================================== */
+
+function toggleMenu(){
+
+    const menu =
+    document.getElementById("navMenu");
+
+    menu.classList.toggle("active");
+
+}
+
+
+/* Tutup menu setelah klik */
+
+document
+.querySelectorAll(".nav-menu a")
+.forEach(function(link){
+
+    link.addEventListener(
+    "click",
+    function(){
+
+        document
+        .getElementById("navMenu")
+        .classList.remove("active");
+
+    });
+
+});
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    const button =
+    document.getElementById("darkButton");
+
+    if(
+        document.body.classList.contains("dark")
+    ){
+
+        button.innerHTML="☀️";
+
+        localStorage.setItem(
+            "darkMode",
+            "true"
+        );
+
+    }else{
+
+        button.innerHTML="🌙";
+
+        localStorage.setItem(
+            "darkMode",
+            "false"
+        );
+
+    }
+
+}
+
+
+/* Ingat pilihan dark mode */
+
+if(
+    localStorage.getItem("darkMode")
+    === "true"
+){
+
+    document.body.classList.add("dark");
+
+    document
+    .getElementById("darkButton")
+    .innerHTML="☀️";
+
+}
+
+
+/* =====================================================
+   BACK TO TOP
+===================================================== */
+
+window.addEventListener(
+"scroll",
+function(){
+
+    const button =
+    document.getElementById("topButton");
+
+    if(window.scrollY > 400){
+
+        button.classList.add("show");
+
+    }else{
+
+        button.classList.remove("show");
+
+    }
+
+});
+
+
+function goTop(){
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   REVEAL ANIMATION
+===================================================== */
+
+const reveals =
+document.querySelectorAll(".reveal");
+
+
+function revealElements(){
+
+    reveals.forEach(function(element){
+
+        const position =
+        element.getBoundingClientRect()
+        .top;
+
+        if(
+            position <
+            window.innerHeight - 80
+        ){
+
+            element.classList.add("show");
+
+        }
+
+    });
+
+}
+
+
+window.addEventListener(
+"scroll",
+revealElements
+);
+
+revealElements();
+
+
+/* =====================================================
+   STATISTIK ANIMASI
+===================================================== */
+
+let statsStarted=false;
+
+
+function startStats(){
+
+    if(statsStarted) return;
+
+    const stats =
+    document.querySelector(".stats");
+
+    if(
+        stats.getBoundingClientRect().top
+        <
+        window.innerHeight - 100
+    ){
+
+        statsStarted=true;
+
+        document
+        .querySelectorAll(".stat-number")
+        .forEach(function(counter){
+
+            const target =
+            Number(
+                counter.dataset.target
+            );
+
+            let current=0;
+
+            const speed =
+            Math.max(
+                10,
+                1500 / target
+            );
+
+            const timer =
+            setInterval(function(){
+
+                current++;
+
+                counter.textContent =
+                current;
+
+                if(current>=target){
+
+                    clearInterval(timer);
+
+                }
+
+            },speed);
+
+        });
+
+    }
+
+}
+
+
+window.addEventListener(
+"scroll",
+startStats
+);
+
+startStats();
+
+
+/* =====================================================
+   GALLERY LIGHTBOX
+===================================================== */
+
+function openGallery(element){
+
+    const image =
+    element.querySelector("img");
+
+    const lightbox =
+    document.getElementById("lightbox");
+
+    const lightboxImage =
+    document.getElementById("lightboxImage");
+
+    lightboxImage.src =
+    image.src;
+
+    lightbox.classList.add("active");
+
+}
+
+
+function closeGallery(){
+
+    document
+    .getElementById("lightbox")
+    .classList.remove("active");
+
+}
+
+
+/* =====================================================
+   ESC UNTUK TUTUP FOTO
+===================================================== */
+
+document.addEventListener(
+"keydown",
+function(event){
+
+    if(event.key==="Escape"){
+
+        closeGallery();
+
+    }
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
